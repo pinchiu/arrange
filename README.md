@@ -82,6 +82,9 @@ fullscreen video can take a different compositor path:
 - **AutoHDR** (`render:cm_auto_hdr`) can switch the output when a window goes
   fullscreen. Test with it off while forcing HDR, or leave it on and do not
   force HDR.
+- **The browser** can keep an SDR surface. Chromium/Brave caches the display
+  color state at startup; after changing HDR or bit depth, quit and reopen the
+  browser before testing. Restarting Brave is the usual fix.
 - **The video stream** can change: check YouTube's *Stats for nerds* (VP9
   Profile 2 / AV1 10-bit vs Profile 0 / H.264) and the TV's HDR badge before
   and after fullscreen. Forcing HDR output cannot turn SDR video into HDR.
