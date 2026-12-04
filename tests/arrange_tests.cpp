@@ -456,6 +456,17 @@ private slots:
         if (!shots.isEmpty())
             QVERIFY(mainShot.save(shots + "/main.png"));
 
+        // The app must remain usable when Hyprland tiles it to a half screen.
+        window->resize(625, 665);
+        QTest::qWait(250);
+        QImage narrowShot = window->grabWindow();
+        QVERIFY(!narrowShot.isNull());
+        QCOMPARE(narrowShot.size(), QSize(625, 665));
+        if (!shots.isEmpty())
+            QVERIFY(narrowShot.save(shots + "/narrow.png"));
+        window->resize(1120, 840);
+        QTest::qWait(200);
+
         // Picking the second resolution updates the model and the window.
         QQuickItem *combo = findItem(window->contentItem(), "combo-resolution");
         QVERIFY(combo);

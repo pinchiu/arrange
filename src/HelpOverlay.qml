@@ -19,7 +19,7 @@ Item {
     }
 
     Rectangle {
-        width: 580
+        width: Math.min(580, overlay.width - 24)
         height: body.implicitHeight + 48
         anchors.centerIn: parent
         color: "#141418"

@@ -7,12 +7,20 @@ A Windows-style display arrangement tool for Hyprland.
 Arrange is a small Qt Quick app for laying out monitors the way Windows'
 display settings do: drag screens, pick resolution, refresh rate, scale,
 rotation, mirroring or HDR, and apply. It writes Hyprland's Lua monitor
-configuration. The window opens floating and centered, sized to fit the
-current monitor, because a spatial layout needs room.
+configuration. It is a normal tiled Hyprland window and switches to a compact
+layout when the tile is about half a screen wide.
 
 The layout is applied for 20 seconds while you confirm it. If anything goes
 wrong, including a black screen, it restores the layout that was live before
 the change.
+
+### Half-screen tiling
+
+Arrange does not float itself or bypass Hyprland's tiling. Open another window
+and Hyprland can split the workspace normally; when the window is narrower
+than about 1024 px the UI switches to a compact layout:
+
+![Arrange in a half-screen tile](docs/narrow.png)
 
 ## Features
 

@@ -54,10 +54,10 @@ display-server tool.
   `render.direct_scanout` / `render:cm_auto_hdr` options are outside the
   app-managed monitor block; do not edit them implicitly. Document the test
   instead. 4K30 is a red flag for HDMI bandwidth/choppiness.
-- `Backend::pinWindow()` floats, fits and centers the window with those
-  dispatchers. Hyprland tiles new windows; without it the UI opens in a
-  ~625 px-wide tile on a 1280×720 logical display. Don't remove it without a
-  replacement.
+- Do not self-float or call window resize/center dispatchers. Arrange is a
+  normal tiled window and follows Hyprland's layout; `Main.qml` switches to a
+  compact layout below 1024 px (`SettingsPanel.narrow` below 973 px). Test the
+  narrow mode at 625×665.
 
 ## Apply/revert invariants
 
@@ -97,9 +97,9 @@ display-server tool.
 
 ## Tests and fixtures
 
-- The fake `hyprctl` in `tests/arrange_tests.cpp` answers `monitors`, `reload`,
-  `configerrors`, and (for `pinWindow`) `clients`. Extend it when adding a new
-  `hyprctl` call.
+- The fake `hyprctl` in `tests/arrange_tests.cpp` answers `monitors`, `reload`
+  and `configerrors`. Extend it when adding a new `hyprctl` call. The narrow
+  window is covered by a resize + screenshot in the QML test.
 - The QML smoke test loads `qrc:/Main.qml`, picks a resolution, drags a screen,
   opens Color & HDR, toggles HDR, and checks the pending card. It runs offscreen
   with `QT_QUICK_BACKEND=software`.

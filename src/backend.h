@@ -118,7 +118,6 @@ public:
     Q_INVOKABLE void keep();
     Q_INVOKABLE void revert();
     Q_INVOKABLE void clearError();
-    Q_INVOKABLE void pinWindow(int width, int height);
 
 signals:
     void readyChanged();

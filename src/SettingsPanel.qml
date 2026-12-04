@@ -6,6 +6,7 @@ Rectangle {
     id: panel
 
     property int tab: 0
+    property bool narrow: width < 973
 
     property var rotationOptions: [
         { label: qsTr("Standard"), value: 0 },
@@ -56,16 +57,19 @@ Rectangle {
     border.width: 1
     border.color: "#25252a"
 
-    RowLayout {
+    GridLayout {
         anchors.fill: parent
-        anchors.margins: 18
-        spacing: 22
+        anchors.margins: panel.narrow ? 12 : 18
+        columns: panel.narrow ? 1 : 3
+        columnSpacing: panel.narrow ? 0 : 22
+        rowSpacing: panel.narrow ? 8 : 0
         visible: backend.selected.number !== undefined
 
         ColumnLayout {
-            Layout.preferredWidth: 296
-            Layout.fillHeight: true
-            spacing: 7
+            Layout.fillWidth: panel.narrow
+            Layout.preferredWidth: panel.narrow ? panel.width - 24 : 296
+            Layout.fillHeight: !panel.narrow
+            spacing: panel.narrow ? 5 : 7
 
             RowLayout {
                 Layout.fillWidth: true
@@ -149,7 +153,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                visible: backend.selected.diagonal > 0
+                visible: backend.selected.diagonal > 0 && !panel.narrow
                 text: qsTr("%1″ display · %2 PPI")
                           .arg(backend.selected.diagonal.toLocaleString(Qt.locale(), 'f', 1))
                           .arg(backend.selected.ppi)
@@ -159,7 +163,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                visible: backend.selected.mirror !== ""
+                visible: backend.selected.mirror !== "" && !panel.narrow
                 text: qsTr("Mirroring display %1. Position follows that screen.")
                           .arg(backend.selected.mirrorNumber)
                 color: theme.accent
@@ -169,14 +173,17 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                visible: backend.selected.mirroredBy > 0
+                visible: backend.selected.mirroredBy > 0 && !panel.narrow
                 text: qsTr("%n display mirrors this screen", "", backend.selected.mirroredBy)
                 color: theme.accent
                 font.pixelSize: 10
                 wrapMode: Text.WordWrap
             }
 
-            Item { Layout.fillHeight: true }
+            Item {
+                Layout.fillHeight: !panel.narrow
+                visible: !panel.narrow
+            }
 
             RowLayout {
                 Layout.fillWidth: true
@@ -218,7 +225,7 @@ Rectangle {
 
             Text {
                 Layout.fillWidth: true
-                visible: !backend.selected.canDisable
+                visible: !backend.selected.canDisable && !panel.narrow
                 text: qsTr("At least one display must stay on.")
                 color: "#7d7d86"
                 font.pixelSize: 10
@@ -226,6 +233,7 @@ Rectangle {
         }
 
         Rectangle {
+            visible: !panel.narrow
             Layout.fillHeight: true
             Layout.preferredWidth: 1
             color: "#25252a"
@@ -233,7 +241,7 @@ Rectangle {
 
         ColumnLayout {
             Layout.fillWidth: true
-            Layout.fillHeight: true
+            Layout.fillHeight: !panel.narrow
             spacing: 8
 
             RowLayout {
@@ -305,7 +313,7 @@ Rectangle {
 
             StackLayout {
                 Layout.fillWidth: true
-                Layout.fillHeight: true
+                Layout.fillHeight: !panel.narrow
                 currentIndex: panel.tab
 
                 GridLayout {
@@ -317,7 +325,7 @@ Rectangle {
 
                     SettingCombo {
                         id: resolutionField
-                        Layout.preferredWidth: 210
+                        Layout.preferredWidth: panel.narrow ? 180 : 210
                         name: "resolution"
                         label: qsTr("Resolution")
                         model: backend.selected.resolutions
@@ -332,7 +340,7 @@ Rectangle {
 
                     SettingCombo {
                         id: refreshField
-                        Layout.preferredWidth: 138
+                        Layout.preferredWidth: panel.narrow ? 120 : 138
                         name: "refresh"
                         label: qsTr("Refresh rate")
                         model: backend.selected.refreshes
@@ -347,7 +355,7 @@ Rectangle {
 
                     SettingCombo {
                         id: scaleField
-                        Layout.preferredWidth: 128
+                        Layout.preferredWidth: panel.narrow ? 112 : 128
                         name: "scale"
                         label: qsTr("Scale")
                         model: backend.selected.scaleOptions
@@ -362,7 +370,7 @@ Rectangle {
 
                     SettingCombo {
                         id: rotationField
-                        Layout.preferredWidth: 132
+                        Layout.preferredWidth: panel.narrow ? 112 : 132
                         name: "rotation"
                         label: qsTr("Rotation")
                         model: panel.rotationOptions
@@ -376,7 +384,7 @@ Rectangle {
 
                     SettingCombo {
                         id: mirrorField
-                        Layout.preferredWidth: 230
+                        Layout.preferredWidth: panel.narrow ? 196 : 230
                         name: "mirror"
                         label: qsTr("Mirror")
                         model: backend.selected.mirrorOptions
@@ -390,7 +398,7 @@ Rectangle {
                     }
 
                     RowLayout {
-                        Layout.preferredWidth: 128
+                        Layout.preferredWidth: panel.narrow ? 112 : 128
                         Layout.preferredHeight: 38
                         Layout.alignment: Qt.AlignBottom
                         visible: backend.selected.vrrCapable
@@ -416,7 +424,7 @@ Rectangle {
                     rowSpacing: 12
 
                     Column {
-                        Layout.preferredWidth: 128
+                        Layout.preferredWidth: panel.narrow ? 112 : 128
                         spacing: 6
 
                         Text {
@@ -446,7 +454,7 @@ Rectangle {
 
                     SettingCombo {
                         id: colorField
-                        Layout.preferredWidth: 200
+                        Layout.preferredWidth: panel.narrow ? 180 : 200
                         name: "color"
                         label: qsTr("Color preset")
                         model: panel.colorPresets
@@ -459,7 +467,7 @@ Rectangle {
                     }
 
                     Column {
-                        Layout.preferredWidth: 128
+                        Layout.preferredWidth: panel.narrow ? 112 : 128
                         spacing: 6
 
                         Text {
@@ -488,7 +496,7 @@ Rectangle {
                     }
 
                     SettingSlider {
-                        Layout.preferredWidth: 160
+                        Layout.preferredWidth: panel.narrow ? 145 : 160
                         label: qsTr("SDR brightness")
                         from: 0.5
                         to: 2.0
@@ -499,7 +507,7 @@ Rectangle {
                     }
 
                     SettingSlider {
-                        Layout.preferredWidth: 160
+                        Layout.preferredWidth: panel.narrow ? 145 : 160
                         label: qsTr("SDR saturation")
                         from: 0.5
                         to: 1.5

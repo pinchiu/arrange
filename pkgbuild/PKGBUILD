@@ -1,5 +1,5 @@
 pkgname=arrange
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Arrange monitors on Hyprland'
 arch=('x86_64' 'aarch64')

@@ -8,8 +8,8 @@ ApplicationWindow {
 
     width: 1120
     height: 840
-    minimumWidth: 1024
-    minimumHeight: 626
+    minimumWidth: 600
+    minimumHeight: 620
     visible: true
     title: qsTr("Arrange")
     color: "#0b0b0c"
@@ -22,6 +22,7 @@ ApplicationWindow {
     property bool quitConfirmVisible: false
     property bool allowClose: false
     property string toast: ""
+    readonly property bool narrow: width < 1024
 
     function applyOrKeep() {
         if (backend.pending)
@@ -112,19 +113,6 @@ ApplicationWindow {
     Shortcut { sequence: "8"; context: Qt.ApplicationShortcut; enabled: !win.helpVisible && !win.quitConfirmVisible && !panel.popupOpen; onActivated: backend.selectedRow = 7 }
     Shortcut { sequence: "9"; context: Qt.ApplicationShortcut; enabled: !win.helpVisible && !win.quitConfirmVisible && !panel.popupOpen; onActivated: backend.selectedRow = 8 }
 
-    // A display layout needs room. Hyprland tiles new windows by default, so
-    // ask it to float and fit this window on the current monitor once mapped.
-    Timer {
-        interval: 350
-        running: true
-        onTriggered: {
-            if (!win.screen)
-                return
-            const fitWidth = Math.min(1120, Math.round(win.screen.width * 0.94))
-            const fitHeight = Math.min(840, Math.round(win.screen.height * 0.90))
-            backend.pinWindow(fitWidth, fitHeight)
-        }
-    }
 
     onClosing: (close) => {
         if (!win.allowClose && (backend.dirty || backend.pending)) {
@@ -146,12 +134,12 @@ ApplicationWindow {
 
             Item {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 72
+                Layout.preferredHeight: win.narrow ? 64 : 72
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: 24
-                    anchors.rightMargin: 20
+                    anchors.leftMargin: win.narrow ? 16 : 24
+                    anchors.rightMargin: win.narrow ? 12 : 20
                     spacing: 8
 
                     ColumnLayout {
@@ -175,6 +163,7 @@ ApplicationWindow {
                         text: qsTr("Undo")
                         kind: "quiet"
                         implicitHeight: 32
+                        visible: !win.narrow
                         enabled: backend.canUndo
                         onClicked: backend.undo()
                     }
@@ -183,6 +172,7 @@ ApplicationWindow {
                         text: qsTr("Redo")
                         kind: "quiet"
                         implicitHeight: 32
+                        visible: !win.narrow
                         enabled: backend.canRedo
                         onClicked: backend.redo()
                     }
@@ -291,12 +281,12 @@ ApplicationWindow {
                 Layout.rightMargin: 20
                 Layout.topMargin: 2
                 Layout.bottomMargin: 12
-                Layout.minimumHeight: 200
+                Layout.minimumHeight: win.narrow ? 120 : 200
             }
 
             Item {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 78
+                Layout.preferredHeight: win.narrow ? 64 : 78
                 Layout.leftMargin: 20
                 Layout.rightMargin: 20
 
@@ -316,14 +306,14 @@ ApplicationWindow {
                     ListView {
                         id: displayList
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 64
+                        Layout.preferredHeight: win.narrow ? 60 : 64
                         Layout.alignment: Qt.AlignVCenter
                         orientation: ListView.Horizontal
                         spacing: 10
                         clip: true
                         model: backend
                         boundsBehavior: Flickable.StopAtBounds
-                        delegate: DisplayCard { width: 240; height: 64 }
+                        delegate: DisplayCard { width: 240; height: win.narrow ? 60 : 64 }
                         ScrollBar.horizontal: ScrollBar { policy: ScrollBar.AsNeeded }
                     }
                 }
@@ -335,13 +325,14 @@ ApplicationWindow {
                 Layout.leftMargin: 20
                 Layout.rightMargin: 20
                 Layout.topMargin: 2
-                Layout.preferredHeight: backend.selected.number !== undefined ? 200 : 64
+                Layout.preferredHeight: backend.selected.number !== undefined
+                                         ? (win.narrow ? 300 : 200) : 64
             }
 
             Item {
                 id: footer
                 Layout.fillWidth: true
-                Layout.preferredHeight: 62
+                Layout.preferredHeight: win.narrow ? 56 : 62
 
                 Rectangle {
                     anchors.top: parent.top
@@ -377,6 +368,7 @@ ApplicationWindow {
                         }
 
                         Text {
+                            visible: !win.narrow
                             Layout.maximumWidth: 560
                             LayoutMirroring.enabled: false
                             text: qsTr("Saves to %1").arg(backend.configPathShort)
@@ -410,8 +402,8 @@ ApplicationWindow {
             visible: backend.pending
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: 78
-            width: 560
+            anchors.bottomMargin: win.narrow ? 70 : 78
+            width: Math.min(560, win.width - 32)
             height: 78
             z: 50
             color: "#17171b"
@@ -474,7 +466,7 @@ ApplicationWindow {
             visible: win.toast !== ""
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: 78
+            anchors.bottomMargin: win.narrow ? 70 : 78
             width: toastLabel.width + 34
             height: 38
             z: 60

@@ -1,6 +1,5 @@
 #include "backend.h"
 
-#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -872,39 +871,6 @@ void Backend::clearError() {
     setError({});
 }
 
-// Hyprland opens new toplevels tiled. A monitor layout is a spatial tool, so
-// float this window, fit it to the monitor, and center it. Failing is fine:
-// the window simply stays managed the way the compositor opened it.
-void Backend::pinWindow(int width, int height) {
-    if (m_hyprctl.isEmpty() || width <= 0 || height <= 0)
-        return;
-
-    QByteArray output;
-    if (!runHyprctl({"clients", "-j"}, &output, nullptr, 5000))
-        return;
-
-    QString address;
-    const QJsonArray clients = QJsonDocument::fromJson(output).array();
-    for (const QJsonValue &value : clients) {
-        const QJsonObject client = value.toObject();
-        if (client.value("pid").toInt() != QCoreApplication::applicationPid())
-            continue;
-        address = client.value("address").toString();
-        break;
-    }
-    if (address.isEmpty())
-        return;
-
-    const QString selector = QStringLiteral("address:%1").arg(address);
-    if (!runHyprctl({"dispatch", QStringLiteral("hl.dsp.window.float({ window = \"%1\", action = \"enable\" })").arg(selector)},
-                    nullptr, nullptr, 5000))
-        return;
-    runHyprctl({"dispatch", QStringLiteral("hl.dsp.window.resize({ window = \"%1\", x = %2, y = %3 })")
-                                        .arg(selector).arg(width).arg(height)},
-               nullptr, nullptr, 5000);
-    runHyprctl({"dispatch", QStringLiteral("hl.dsp.window.center({ window = \"%1\" })").arg(selector)},
-               nullptr, nullptr, 5000);
-}
 
 void Backend::pushHistory(const QList<Screen> &state) {
     m_undo.append(state);
