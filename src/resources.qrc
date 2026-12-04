@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="ArrangeCanvas.qml">ArrangeCanvas.qml</file>
+        <file alias="SettingsPanel.qml">SettingsPanel.qml</file>
+        <file alias="DisplayCard.qml">DisplayCard.qml</file>
+        <file alias="SettingCombo.qml">SettingCombo.qml</file>
+        <file alias="AppButton.qml">AppButton.qml</file>
+        <file alias="ToggleSwitch.qml">ToggleSwitch.qml</file>
+        <file alias="SettingSlider.qml">SettingSlider.qml</file>
+        <file alias="HelpOverlay.qml">HelpOverlay.qml</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/zh-TW.json">i18n/zh-TW.json</file>
+        <file alias="i18n/zh-CN.json">i18n/zh-CN.json</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Arrange
+Name[zh_TW]=排列
+Name[zh_CN]=排列
+Comment=Arrange monitors on Hyprland
+Comment[zh_TW]=調整 Hyprland 的螢幕排列
+Comment[zh_CN]=调整 Hyprland 的显示器布局
+Exec=arrange
+Icon=arrange
+Terminal=false
+Categories=Settings;
+Keywords=display;monitor;screen;resolution;hyprland;
+StartupWMClass=arrange
